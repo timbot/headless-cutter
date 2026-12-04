@@ -1,0 +1,19 @@
+[Unit]
+Description=headless-cutter Silhouette Cameo 5 Alpha Daemon (cutterd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=lp
+WorkingDirectory=__INSTALL_DIR__
+Environment=CUTTER_BACKEND=usb
+Environment=CUTTER_HOST=0.0.0.0
+Environment=CUTTER_PORT=8765
+ExecStart=__INSTALL_DIR__/.venv/bin/cutterd --host 0.0.0.0 --port 8765 --backend usb
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

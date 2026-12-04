@@ -1,0 +1,4 @@
+# Silhouette Cameo 5 Alpha / 5 Alpha Plus (VID 0x3844)
+SUBSYSTEM=="usb", ATTR{idVendor}=="3844", MODE="0666", GROUP="lp", TAG+="uaccess"
+# Legacy Graphtec / Silhouette Cameo 1-5 & Portrait 1-4 (VID 0x0b4d)
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b4d", MODE="0666", GROUP="lp", TAG+="uaccess"

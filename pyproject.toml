@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "headless-cutter"
+version = "0.1.0"
+description = "Headless networked daemon, CAM pipeline, CLI, and agent skill for the Silhouette Cameo 5 Alpha"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "opentelemetry-api<1.46.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "pyusb>=1.2.1",
+    "httpx>=0.27.0",
+    "typer>=0.12.0",
+    "svgelements>=1.9.6",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+cutter = "headless_cutter.cli:main"
+cutterd = "headless_cutter.daemon.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/headless_cutter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
